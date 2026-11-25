@@ -3,11 +3,14 @@
 A simple budget app for your monthly income and expenses. Billet works fully offline: everything you
 enter stays on your phone, and the app has no internet access at all.
 
-<p>
-  <img src="docs/screenshots/overview.jpg" width="200" alt="Overview: net worth, this month's income and expenses, and a daily chart">
-  <img src="docs/screenshots/month.jpg" width="200" alt="Month: totals and the month's transactions, with filters">
-  <img src="docs/screenshots/budgets.jpg" width="200" alt="Budgets: how much is left in each budget this month">
-  <img src="docs/screenshots/lock.jpg" width="200" alt="App lock screen with the fingerprint button, in Material You colours">
+<p align="center">
+  <img src="docs/screenshots/1-overview.jpg" width="260" alt="All your money on one screen: the Overview with this month's income and expenses chart">
+  <img src="docs/screenshots/2-add.jpg" width="260" alt="Add spending in seconds: the Add transaction sheet with a 4,50 € morning coffee">
+  <img src="docs/screenshots/3-budgets.jpg" width="260" alt="Budgets that show what's left per day">
+  <br>
+  <img src="docs/screenshots/4-themes.jpg" width="260" alt="Make it yours: 5 colour themes plus Material You, shown in Material You dark">
+  <img src="docs/screenshots/5-lock.jpg" width="260" alt="Locked with your fingerprint: the app lock screen">
+  <img src="docs/screenshots/6-offline.jpg" width="260" alt="Your data stays on your phone: no account, no ads, 100% offline">
 </p>
 
 **[Download the latest Billet.apk](https://github.com/valtsu081/billet/releases/latest)** (Android 8.0 or newer)
