@@ -10,7 +10,6 @@ enter stays on your phone, and the app has no internet access at all.
   <br>
   <img src="docs/screenshots/4-themes.jpg" width="260" alt="Make it yours: 5 colour themes plus Material You, shown in Material You dark">
   <img src="docs/screenshots/5-lock.jpg" width="260" alt="Locked with your fingerprint: the app lock screen">
-  <img src="docs/screenshots/6-offline.jpg" width="260" alt="Your data stays on your phone: no account, no ads, 100% offline">
 </p>
 
 **[Download the latest Billet.apk](https://github.com/valtsu081/billet/releases/latest)** (Android 8.0 or newer)
