@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION_CODE=8
+VERSION_CODE=9
 VERSION_NAME=$(sed -n "s/^const APP_VERSION = '\([^']*\)';.*/\1/p" web/billet.html)
 if [ -z "$VERSION_NAME" ]; then echo "APP_VERSION not found in web/billet.html" >&2; exit 1; fi
 ROOT="${BILLET_TOOLCHAIN:-$HOME/.local/share/billet-android}"
