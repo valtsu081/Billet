@@ -4,7 +4,7 @@ A simple budget app for your monthly income and expenses. Billet works fully off
 enter stays on your phone, and the app has no internet access at all.
 
 <p align="center">
-  <img src="docs/screenshots/1-overview.jpg" width="260" alt="All your money on one screen: the Overview with this month's income and expenses chart">
+  <img src="docs/screenshots/1-overview.jpg" width="260" alt="All your money on one screen: the Overview with net worth, a 90-day line and this month's income and expenses">
   <img src="docs/screenshots/2-add.jpg" width="260" alt="Add spending in seconds: the Add transaction sheet with a 4,50 € morning coffee">
   <img src="docs/screenshots/3-budgets.jpg" width="260" alt="Budgets that show what's left per day">
   <br>
