@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
+# Signs with the key in ~/.local/share/billet-android/signing. No key yet: ./build.sh --new-key makes one, once.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION_CODE=9
+VERSION_CODE=10
 VERSION_NAME=$(sed -n "s/^const APP_VERSION = '\([^']*\)';.*/\1/p" web/billet.html)
 if [ -z "$VERSION_NAME" ]; then echo "APP_VERSION not found in web/billet.html" >&2; exit 1; fi
 ROOT="${BILLET_TOOLCHAIN:-$HOME/.local/share/billet-android}"
@@ -13,6 +14,15 @@ fi
 export JAVA_HOME="$ROOT/jdk" PATH="$ROOT/jdk/bin:$PATH"
 BT="$ROOT/sdk/build-tools/34.0.0"
 PLATFORM="$ROOT/sdk/platforms/android-34/android.jar"
+KEYS="$ROOT/signing"
+if [ ! -f "$KEYS/billet.jks" ] && [ "${1:-}" != --new-key ]; then
+  echo "No signing key in $KEYS. An app signed with another key does not install over the old one." >&2
+  echo "Put the old key back, or run ./build.sh --new-key if you have never had one." >&2
+  exit 1
+fi
+
+echo "== Tests"
+node test/core-test.js
 
 rm -rf build && mkdir -p build/assets build/classes build/dex
 
@@ -33,14 +43,15 @@ python3 -I tools/add_dex.py build/base.apk build/dex/classes.dex build/unsigned.
 
 echo "== Align and sign"
 "$BT/zipalign" -p -f 4 build/unsigned.apk build/aligned.apk
-if [ ! -f signing/billet.jks ]; then
-  mkdir -p signing
-  head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' > signing/password.txt
-  keytool -genkeypair -keystore signing/billet.jks -alias billet -keyalg RSA -keysize 2048 -validity 10000 \
-    -storepass "$(cat signing/password.txt)" -keypass "$(cat signing/password.txt)" -dname "CN=Billet" >/dev/null 2>&1
+if [ ! -f "$KEYS/billet.jks" ]; then
+  # Keep this key: updates must be signed with the same key to install over the old app.
+  mkdir -p "$KEYS" && chmod 700 "$KEYS"
+  head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' > "$KEYS/password.txt"
+  keytool -genkeypair -keystore "$KEYS/billet.jks" -alias billet -keyalg RSA -keysize 2048 -validity 10000 \
+    -storepass:file "$KEYS/password.txt" -keypass:file "$KEYS/password.txt" -dname "CN=Billet"
 fi
-"$BT/apksigner" sign --ks signing/billet.jks --ks-key-alias billet \
-  --ks-pass file:signing/password.txt --out Billet.apk build/aligned.apk
+"$BT/apksigner" sign --ks "$KEYS/billet.jks" --ks-key-alias billet \
+  --ks-pass "file:$KEYS/password.txt" --out Billet.apk build/aligned.apk
 "$BT/apksigner" verify Billet.apk
 rm -f Billet.apk.idsig
 ls -la Billet.apk
